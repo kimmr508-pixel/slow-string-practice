@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f4ee">
+  <title>오늘의 기타 연습</title><link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-icon">G</span><span><strong>느린 줄</strong><small>기타 연습 노트</small></span></a>
+      <nav aria-label="메뉴"><button class="nav active" data-page="home" data-short="연습"><span>연습실</span></button><button class="nav" data-page="chords" data-short="코드"><span>코드 사전</span></button><button class="nav" data-page="record" data-short="기록"><span>연습 기록</span></button></nav>
+      <div class="sidebar-bottom"><span class="tiny-dot"></span>내 기기에 저장</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><span>클래식 기타 · 오늘도 천천히</span><div class="avatar">기</div></header>
+      <nav class="mobile-nav" aria-label="모바일 메뉴"><button class="active" data-page="home">연습실</button><button data-page="chords">코드 사전</button><button data-page="record">연습 기록</button></nav>
+      <section class="page active" id="page-home">
+        <div class="intro"><p class="eyebrow">기타 연습실</p><h1>한 음씩, 내 속도로.</h1><p>박자를 맞추고 코드를 익히며 오늘의 연습을 기록해요.</p></div>
+        <div class="home-grid">
+          <section class="panel metro-panel">
+            <div class="panel-head"><div><p class="eyebrow">01 · 박자 연습</p><h2>메트로놈</h2></div><span class="mini-pill">천천히 시작해요</span></div>
+            <div class="pulse-display" id="pulse-display" aria-label="박자 표시"><span class="pulse-dot active" data-pulse="0">1</span><span class="pulse-dot" data-pulse="1">2</span><span class="pulse-dot" data-pulse="2">3</span><span class="pulse-dot" data-pulse="3">4</span></div>
+            <div class="tempo-line"><strong><span id="bpm-value">72</span><small> BPM</small></strong><label class="visually-hidden" for="bpm">빠르기</label><input id="bpm" type="range" min="40" max="180" value="72"></div>
+            <div class="metro-options"><label>박자 <select id="meter"><option value="3">3/4</option><option value="4" selected>4/4</option><option value="6">6/8</option></select></label><label>첫 박 강조 <input type="checkbox" id="accent" checked></label></div>
+            <div class="metro-actions"><button class="primary-button" id="metro-toggle">메트로놈 시작</button><button class="plain-button" id="tap-tempo">박자 두드려 맞추기</button></div>
+            <p class="status-line" id="metro-status" aria-live="polite">시작을 누르면 소리가 나요.</p>
+          </section>
+          <section class="panel timer-panel">
+            <div class="panel-head"><div><p class="eyebrow">02 · 집중 연습</p><h2>연습 타이머</h2></div><span class="timer-glyph">◷</span></div>
+            <p class="muted">짧게 정한 시간만큼 집중해 봐요.</p>
+            <div class="duration-picks" role="group" aria-label="연습 시간 선택"><button data-minutes="5">5분</button><button class="selected" data-minutes="10">10분</button><button data-minutes="15">15분</button></div>
+            <div class="timer-readout" id="timer-readout">10:00</div>
+            <div class="timer-track"><span id="timer-fill"></span></div>
+            <div class="timer-actions"><button class="primary-button" id="timer-toggle">연습 시작</button><button class="secondary-button" id="timer-finish">연습 마치기</button><button class="plain-button" id="timer-reset">초기화</button></div>
+            <p class="status-line" id="timer-status" aria-live="polite">연습이 끝나면 오늘 기록에 더해져요.</p>
+          </section>
+          <section class="panel chord-preview">
+            <div class="panel-head"><div><p class="eyebrow">03 · 손가락 익히기</p><h2>오늘의 코드</h2></div><button class="text-link" data-page="chords">코드 더 보기 →</button></div>
+            <div class="chord-preview-body"><div id="home-chord-diagram" class="diagram-host"></div><div class="chord-copy"><strong id="home-chord-name">Am</strong><span id="home-chord-desc">가장 먼저 익히기 좋은 라단조 코드</span><button class="secondary-button" id="home-chord-play">코드 소리 듣기</button></div></div>
+          </section>
+          <section class="panel week-preview">
+            <div class="panel-head"><div><p class="eyebrow">이번 주</p><h2>연습 기록</h2></div><button class="text-link" data-page="record">기록 보기 →</button></div>
+            <div class="week-bars" id="week-bars" aria-label="요일별 연습 시간"></div><div class="week-total"><strong id="week-total">0분</strong><span>이번 주 연습</span></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-chords" hidden>
+        <div class="intro"><p class="eyebrow">손가락 익히기</p><h1>코드 사전</h1><p>코드를 고르고 운지 모양을 확인한 뒤 소리로 들어보세요.</p></div>
+        <section class="panel chord-library"><div class="chord-tabs" role="group" aria-label="코드 선택" id="chord-tabs"></div><div class="chord-detail"><div class="big-diagram" id="big-chord-diagram"></div><div class="chord-info"><p class="eyebrow">기본 코드</p><h2 id="big-chord-name">Am</h2><p id="big-chord-description">라단조 · 부드럽고 차분한 느낌</p><div class="fingering" id="fingering"></div><div class="string-legend">6번 줄(가장 굵은 줄) ← → 1번 줄(가장 얇은 줄)</div><button class="primary-button" id="big-chord-play">이 코드 들어보기</button><p class="status-line" id="chord-status" aria-live="polite">코드 소리는 브라우저에서 만들어집니다.</p></div></div></section>
+        <div class="hint-strip"><strong>운지 팁</strong><span>손가락 끝을 세워 줄을 누르고, 다른 줄에 손가락이 닿지 않게 해보세요.</span></div>
+      </section>
+
+      <section class="page" id="page-record" hidden>
+        <div class="intro"><p class="eyebrow">꾸준히 쌓기</p><h1>연습 기록</h1><p>이 기기에서 완료한 연습 시간이 저장돼요.</p></div>
+        <section class="panel record-panel"><div class="panel-head"><div><p class="eyebrow">최근 7일</p><h2>하루하루의 연습</h2></div><span class="record-total" id="record-total">0분</span></div><div class="record-bars" id="record-bars"></div></section>
+        <section class="panel history-panel"><div class="panel-head"><div><p class="eyebrow">완료한 연습</p><h2>최근 기록</h2></div><button class="plain-button" id="clear-records">기록 지우기</button></div><div id="history-list" class="history-list"></div></section>
+      </section>
+      <footer>느린 줄 · 클래식 기타 연습 노트 <span>기록은 이 기기의 브라우저에 저장됩니다.</span></footer>
+      <div class="toast" id="toast" aria-live="polite" role="status"></div>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
